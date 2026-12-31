@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ssong.move × 송매력 24/7</title>
+<meta name="description" content="직접 써본 찐후기 & 러닝·홈카페·홈케어 아이템 모음 — ssong.move × 송매력 24/7 제휴샵">
+<meta name="theme-color" content="#F4F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D1A18'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23F4F2EE' text-anchor='middle'%3ESM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /*
+    ssong.move × 송매력 24/7 — 홈카페·홈케어 스튜디오 쇼룸 톤
+    웜 스튜디오 그레이 #F4F2EE · 딥 에스프레소 #1D1A18 · 번트 오렌지 #C85535 · 네이버 그린 #03A94D
+    모든 아이콘·일러스트는 이 파일 안의 인라인 SVG로만 그립니다. 외부 이미지 없음.
+  */
+
+  :root {
+    --bg: #F4F2EE;
+    --surface: #FFFFFF;
+    --surface-soft: #ECE8E1;
+    --ink: #1D1A18;
+    --ink-muted: #625C55;
+    --line: #E2DDD4;
+    --accent: #C85535;
+    --accent-ink: #FFFFFF;
+    --naver: #03A94D;
+    --naver-ink: #FFFFFF;
+    --tag-bg: #1D1A18;
+    --tag-ink: #FFFFFF;
+    --thumb-bg: #ECE8E1;
+    --radius: 16px;
+    --shadow: 0 2px 12px rgba(29, 26, 24, 0.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151412;
+      --surface: #1F1E1B;
+      --surface-soft: #2B2925;
+      --ink: #F4F1EC;
+      --ink-muted: #ABA49A;
+      --line: #322F2B;
+      --accent: #E27556;
+      --accent-ink: #151412;
+      --naver: #23C468;
+      --naver-ink: #102417;
+      --tag-bg: #1D1A18;
+      --tag-ink: #FFFFFF;
+      /* 상품 일러스트는 라이트 타일 위에 올려 다크 모드에서도 윤곽이 살아 보이게 한다 */
+      --thumb-bg: #E8E1D5;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  /* 상단 프로필 */
+  .brand-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--bg);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: 0.02em;
+  }
+
+  .brand-info { min-width: 0; flex: 1; }
+
+  .brand-handle {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    word-break: keep-all;
+  }
+
+  .brand-bio {
+    margin: 5px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+
+  .channel-bar {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .channel-btn {
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+
+  .channel-btn.blog {
+    background: var(--naver);
+    border-color: var(--naver);
+    color: var(--naver-ink);
+  }
+
+  /* 공정위 고지 */
+  .notice {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--surface-soft);
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+
+  /* 검색 */
+  .search-box {
+    margin-top: 14px;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    color: var(--ink-muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 44px 0 42px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .search-input::placeholder { color: var(--ink-muted); opacity: 0.85; }
+  .search-input::-webkit-search-cancel-button { display: none; }
+  .search-input:focus { border-color: var(--ink); }
+
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    display: none;
+    place-items: center;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+  .search-clear.show { display: grid; }
+
+  /* 카테고리 */
+  .filter-strip {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    min-width: 0;
+    scrollbar-width: none;
+  }
+  .filter-strip::-webkit-scrollbar { display: none; }
+
+  .chip {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    font-weight: 600;
+  }
+
+  .meta-row {
+    margin: 14px 2px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .fav-toggle {
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .fav-toggle.active { color: var(--accent); font-weight: 600; }
+  .fav-toggle.active .glyph { fill: currentColor; }
+
+  /* 상품 리스트 (투트랙 버튼이 잘 보이도록 세로 카드형) */
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .item-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .item-top {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+  }
+
+  .thumb {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    border-radius: 13px;
+    background: var(--thumb-bg);
+    display: grid;
+    place-items: center;
+    padding: 12px 10px 8px;
+    flex-shrink: 0;
+  }
+
+  .thumb .art {
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+
+  .num-tag {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: var(--tag-bg);
+    color: var(--tag-ink);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    line-height: 1.25;
+  }
+
+  .item-info { min-width: 0; flex: 1; }
+
+  .item-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .badge-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .cat-label {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .live-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--naver);
+    border: 1px solid var(--naver);
+    border-radius: 999px;
+    padding: 1px 7px;
+  }
+
+  .draft-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 1px 7px;
+  }
+
+  .fav-btn {
+    width: 40px;
+    height: 40px;
+    margin: -8px -8px 0 0;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .fav-btn.on { color: var(--accent); }
+  .fav-btn.on svg { fill: currentColor; }
+
+  .title {
+    margin: 4px 0 3px;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .reason {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+
+  .price {
+    margin-top: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    word-break: keep-all;
+  }
+
+  /* 투트랙 버튼: 블로그 후기 + 제휴 구매 */
+  .dual-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .action-btn {
+    min-height: 44px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    text-decoration: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 0 10px;
+    text-align: center;
+  }
+
+  .action-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .action-btn.blog {
+    background: var(--surface);
+    border-color: var(--naver);
+    color: var(--naver);
+  }
+
+  .action-btn.disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .empty {
+    padding: 40px 16px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+  }
+
+  /* 하단 안내 */
+  .foot {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .foot-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .foot-link {
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 10px;
+    text-align: center;
+  }
+
+  .foot-note {
+    margin: 2px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+
+  .foot-copy {
+    margin: 0;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    opacity: 0.8;
+  }
+
+  .glyph {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 380px) {
+    .brand-handle { font-size: 20px; }
+    .channel-btn, .foot-link { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 인라인 SVG 심볼 모음: 아이콘 + 상품 일러스트 (외부 이미지 없음) -->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M12 6.6C10.3 5.2 8 4.6 4.5 4.6v12.8c3.5 0 5.8.6 7.5 2 1.7-1.4 4-2 7.5-2V4.6c-3.5 0-5.8.6-7.5 2z"/>
+      <path d="M12 6.6v12.8"/>
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24">
+      <path d="M5.5 8.2h13l1 11.8h-15z"/>
+      <path d="M9 8.2V6.6a3 3 0 0 1 6 0v1.6"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6"/>
+      <path d="M15.6 15.6 20 20"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20.2S4.8 15.8 4.8 10.6A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.2 3.2c0 5.2-7.2 9.6-7.2 9.6z"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" rx="5"/>
+      <circle cx="12" cy="12" r="3.6"/>
+      <circle cx="16.7" cy="7.3" r="0.9" fill="currentColor" stroke="none"/>
+    </symbol>
+
+    <!-- 01 홈카페: 전자동 커피머신 (오트밀) -->
+    <symbol id="ill-coffee" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="108" rx="36" ry="4.5" fill="rgba(42,38,34,0.14)"/>
+      <rect x="27" y="25" width="66" height="78" rx="13" fill="#EAE1D3" stroke="#2A2622" stroke-width="2.6"/>
+      <path d="M40 25v-5a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v5z" fill="#2A2622"/>
+      <circle cx="60" cy="19" r="3" fill="#EAE1D3"/>
+      <rect x="36" y="34" width="48" height="20" rx="6" fill="#FFFFFF" stroke="#2A2622" stroke-width="2.2"/>
+      <circle cx="47" cy="44" r="3.4" fill="#C85535"/>
+      <circle cx="60" cy="44" r="3.4" fill="#03A94D"/>
+      <circle cx="73" cy="44" r="3.4" fill="#2A2622"/>
+      <rect x="51" y="59" width="18" height="9" rx="3.5" fill="#2A2622"/>
+      <path d="M60 70v5" stroke="#C85535" stroke-width="3" stroke-linecap="round"/>
+      <path d="M45 80h30v8a9 9 0 0 1-9 9H54a9 9 0 0 1-9-9z" fill="#FFFFFF" stroke="#2A2622" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M75 83h4.5a5 5 0 0 1 0 10H75" fill="none" stroke="#2A2622" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="38" y="100" width="44" height="6" rx="3" fill="#2A2622"/>
+    </symbol>
+
+    <!-- 02 홈케어: 바디 마사지기 -->
+    <symbol id="ill-massager" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="108" rx="26" ry="4.5" fill="rgba(42,38,34,0.14)"/>
+      <path d="M25 35a22 22 0 0 0 0 20" fill="none" stroke="#C85535" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M95 35a22 22 0 0 1 0 20" fill="none" stroke="#C85535" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="46" y="58" width="28" height="46" rx="14" fill="#2A2622"/>
+      <rect x="30" y="18" width="60" height="48" rx="18" fill="#EAE1D3" stroke="#2A2622" stroke-width="2.6"/>
+      <circle cx="60" cy="42" r="14" fill="#FFFFFF" stroke="#C85535" stroke-width="3"/>
+      <circle cx="60" cy="42" r="5.5" fill="#C85535"/>
+      <circle cx="60" cy="74" r="4.2" fill="#C85535"/>
+      <path d="M54 86h12M54 92h12" stroke="#EAE1D3" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 03 러닝·운동: 러닝화 -->
+    <symbol id="ill-sneakers" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="98" rx="44" ry="4.5" fill="rgba(42,38,34,0.14)"/>
+      <path d="M13 80h94a5 5 0 0 1-5 10H18a5 5 0 0 1-5-10z" fill="#2A2622"/>
+      <path d="M16 80c0-11 5-20 17-25l14-20c2-3 7-4 10-1l8 12c9-2 20 1 27 10l7 9c2 3 3 8 3 15z" fill="#EAE1D3" stroke="#2A2622" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M16 80c0-9 3-16 10-21 6 7 12 14 16 21z" fill="#FFFFFF" stroke="#2A2622" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M52 68c10-9 23-11 37-4" fill="none" stroke="#C85535" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M57 38l7 5M52 45l7 5M47 52l7 5" stroke="#2A2622" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M70 46c8 0 15 4 20 10" fill="none" stroke="#2A2622" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 04 리빙: 텀블러 -->
+    <symbol id="ill-tumbler" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="106" rx="24" ry="4.5" fill="rgba(42,38,34,0.14)"/>
+      <path d="M62 30 72 12h9" fill="none" stroke="#C85535" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M42 40h36l-4 57a7 7 0 0 1-7 6H53a7 7 0 0 1-7-6z" fill="#EAE1D3" stroke="#2A2622" stroke-width="2.6" stroke-linejoin="round"/>
+      <rect x="43.5" y="60" width="33" height="11" rx="2" fill="#C85535"/>
+      <rect x="38" y="26" width="44" height="15" rx="6" fill="#2A2622"/>
+      <path d="M52 33.5h10" stroke="#EAE1D3" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="wrap">
+  <header class="brand-header">
+    <div class="brand-avatar" aria-hidden="true">SM</div>
+    <div class="brand-info">
+      <h1 class="brand-handle">ssong.move × 송매력 24/7</h1>
+      <p class="brand-bio">직접 써본 찐후기 &amp; 러닝·홈카페·홈케어 아이템 모음</p>
+    </div>
+  </header>
+
+  <div class="channel-bar">
+    <a class="channel-btn blog" href="https://m.blog.naver.com/ss48650" target="_blank" rel="noopener noreferrer">
+      <svg class="glyph" aria-hidden="true"><use href="#i-book"></use></svg>
+      <span>송매력 블로그 가기</span>
+    </a>
+    <a class="channel-btn" href="#list" id="findBtn">
+      <svg class="glyph" aria-hidden="true"><use href="#i-bag"></use></svg>
+      <span>아이템 번호 찾기</span>
+    </a>
+  </div>
+
+  <div class="notice">
+    이 링크를 통해 구매하시면 제휴 마케팅 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다. (가격·혜택은 변동될 수 있어요)
+  </div>
+
+  <div class="search-box">
+    <svg class="search-icon glyph" aria-hidden="true"><use href="#i-search"></use></svg>
+    <input id="q" class="search-input" type="search" placeholder="번호(01, 02) 또는 키워드 검색" autocomplete="off" aria-label="아이템 검색">
+    <button id="clearBtn" class="search-clear" type="button" aria-label="검색어 지우기">
+      <svg class="glyph" aria-hidden="true"><use href="#i-x"></use></svg>
+    </button>
+  </div>
+
+  <nav class="filter-strip" aria-label="카테고리">
+    <button class="chip active" type="button" data-cat="전체">전체</button>
+    <button class="chip" type="button" data-cat="홈카페">홈카페</button>
+    <button class="chip" type="button" data-cat="홈케어">홈케어</button>
+    <button class="chip" type="button" data-cat="러닝·운동">러닝·운동</button>
+    <button class="chip" type="button" data-cat="리빙">리빙</button>
+  </nav>
+
+  <div class="meta-row">
+    <span id="countText">총 4개 아이템</span>
+    <button id="favOnlyBtn" class="fav-toggle" type="button" aria-pressed="false">
+      <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#i-heart"></use></svg>
+      <span>찜한 것만</span>
+    </button>
+  </div>
+
+  <section id="list" class="list" aria-label="아이템 목록"></section>
+  <noscript>
+    <div class="empty">아이템 목록과 검색 기능을 쓰려면 자바스크립트를 켜 주세요.<br>후기는 <a href="https://m.blog.naver.com/ss48650" target="_blank" rel="noopener noreferrer" style="color:inherit">송매력 블로그</a>에서 보실 수 있어요.</div>
+  </noscript>
+
+  <footer class="foot">
+    <div class="foot-links">
+      <a class="foot-link" href="https://www.instagram.com/ssong.move/" target="_blank" rel="noopener noreferrer">
+        <svg class="glyph" aria-hidden="true"><use href="#i-instagram"></use></svg>
+        <span>인스타 @ssong.move</span>
+      </a>
+      <a class="foot-link" href="https://m.blog.naver.com/ss48650" target="_blank" rel="noopener noreferrer">
+        <svg class="glyph" aria-hidden="true"><use href="#i-book"></use></svg>
+        <span>송매력 블로그</span>
+      </a>
+    </div>
+    <p class="foot-note">가격과 혜택은 시점에 따라 달라질 수 있어요. 아이템 번호(01, 02…)는 인스타그램·블로그에서 안내하는 번호와 같습니다.</p>
+    <p class="foot-copy">© ssong.move × 송매력 24/7</p>
+  </footer>
+</main>
+
+<script src="items.js"></script>
+<script>
+(function () {
+  var FAV_PREFIX = "ssongmove:fav:";
+
+  var activeCat = "전체";
+  var favOnly = false;
+  var query = "";
+
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} },
+    remove: function (k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(u) {
+    var s = String(u || "").trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+
+  function isFav(id) { return store.get(FAV_PREFIX + id) === "1"; }
+
+  function toggleFav(id) {
+    if (isFav(id)) store.remove(FAV_PREFIX + id);
+    else store.set(FAV_PREFIX + id, "1");
+    render();
+  }
+
+  function render() {
+    var q = query.trim().toLowerCase();
+    var list = ITEMS.filter(function (item) {
+      if (activeCat !== "전체" && item.cat !== activeCat) return false;
+      if (favOnly && !isFav(item.id)) return false;
+      if (q) {
+        var hay = (item.id + " " + item.title + " " + item.reason + " " + item.cat + " " + (item.note || "")).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    document.getElementById("countText").textContent = "총 " + list.length + "개 아이템";
+    var wrap = document.getElementById("list");
+
+    if (!list.length) {
+      wrap.innerHTML = '<div class="empty">조건에 맞는 아이템이 없어요.<br>번호(01, 02)나 다른 키워드로 찾아보세요.</div>';
+      return;
+    }
+
+    wrap.innerHTML = "";
+    list.forEach(function (item) {
+      var fav = isFav(item.id);
+      var card = document.createElement("article");
+      card.className = "item-card";
+
+      var blogUrl = safeUrl(item.blogUrl);
+      var buyUrl = safeUrl(item.buyUrl);
+
+      var blogHtml = blogUrl
+        ? '<a class="action-btn blog" href="' + esc(blogUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(item.blogLabel || "후기 보기") + '</a>'
+        : '<span class="action-btn disabled" aria-disabled="true">' + esc(item.blogLabel || "후기 글 연결 예정") + '</span>';
+
+      var buyHtml = buyUrl
+        ? '<a class="action-btn primary" href="' + esc(buyUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(item.buyLabel || "구매처 보기") + '</a>'
+        : '<span class="action-btn disabled" aria-disabled="true">' + esc(item.buyLabel || "제휴 링크 연결 예정") + '</span>';
+
+      var badge = item.status === "live"
+        ? '<span class="live-badge">블로그 연동</span>'
+        : '<span class="draft-badge">예시 자리</span>';
+
+      card.innerHTML =
+        '<div class="item-top">' +
+          '<div class="thumb">' +
+            '<span class="num-tag">' + esc(item.id) + '</span>' +
+            '<svg class="art" aria-hidden="true" focusable="false"><use href="#ill-' + esc(item.art || "tumbler") + '"></use></svg>' +
+          '</div>' +
+          '<div class="item-info">' +
+            '<div class="item-meta">' +
+              '<div class="badge-row">' +
+                '<span class="cat-label">' + esc(item.cat) + '</span>' +
+                badge +
+              '</div>' +
+              '<button class="fav-btn' + (fav ? " on" : "") + '" type="button" aria-label="찜하기" aria-pressed="' + (fav ? "true" : "false") + '">' +
+                '<svg class="glyph" aria-hidden="true"><use href="#i-heart"></use></svg>' +
+              '</button>' +
+            '</div>' +
+            '<h2 class="title">' + esc(item.title) + '</h2>' +
+            '<p class="reason">' + esc(item.reason) + '</p>' +
+            '<div class="price">' + esc(item.note) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dual-actions">' +
+          blogHtml +
+          buyHtml +
+        '</div>';
+
+      card.querySelector(".fav-btn").addEventListener("click", function () { toggleFav(item.id); });
+      wrap.appendChild(card);
+    });
+  }
+
+  var qInput = document.getElementById("q");
+  var clearBtn = document.getElementById("clearBtn");
+
+  qInput.addEventListener("input", function (e) {
+    query = e.target.value;
+    clearBtn.classList.toggle("show", query.length > 0);
+    render();
+  });
+
+  clearBtn.addEventListener("click", function () {
+    query = "";
+    qInput.value = "";
+    clearBtn.classList.remove("show");
+    render();
+    qInput.focus();
+  });
+
+  document.querySelectorAll(".chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      document.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); });
+      chip.classList.add("active");
+      activeCat = chip.dataset.cat;
+      render();
+    });
+  });
+
+  var favOnlyBtn = document.getElementById("favOnlyBtn");
+  favOnlyBtn.addEventListener("click", function () {
+    favOnly = !favOnly;
+    favOnlyBtn.classList.toggle("active", favOnly);
+    favOnlyBtn.setAttribute("aria-pressed", favOnly ? "true" : "false");
+    render();
+  });
+
+  // "아이템 번호 찾기" → 목록으로 이동하며 검색창에 포커스
+  document.getElementById("findBtn").addEventListener("click", function () {
+    setTimeout(function () { qInput.focus({ preventScroll: true }); }, 350);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
