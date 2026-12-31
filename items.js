@@ -40,20 +40,6 @@ const ITEMS = [
   },
   {
     id: "03",
-    cat: "러닝·운동",
-    status: "draft",
-    badge: "확인 필요",
-    title: "03번 자리 — 02번과 같은 블로그 링크가 입력됨",
-    reason: "02번과 동일한 URL · 해당 글에는 살로몬 액티브 스킨4 W 한 제품만 소개되어 있어 어떤 제품을 03번으로 할지 확인이 필요해요",
-    note: "02번과 동일한 링크가 입력됨 — 확인 필요",
-    art: "vest",
-    blogUrl: "",
-    blogLabel: "후기 글 연결 예정",
-    buyUrl: "",
-    buyLabel: "제휴 링크 연결 예정"
-  },
-  {
-    id: "04",
     cat: "패션·잡화",
     status: "live",
     title: "레이벤 대디오 II (RB2016-601/31 · 59 사이즈)",
@@ -66,7 +52,7 @@ const ITEMS = [
     buyLabel: "구매처 보기"
   },
   {
-    id: "05",
+    id: "04",
     cat: "러닝·운동",
     status: "live",
     title: "rnrn 롱슬리브01 러닝 긴팔티 (스카이블루 S)",
@@ -79,7 +65,7 @@ const ITEMS = [
     buyLabel: "구매처 보기"
   },
   {
-    id: "06",
+    id: "05",
     cat: "홈케어",
     status: "live",
     title: "JMW 볼륨온 무선 브러쉬 고데기",
@@ -92,7 +78,7 @@ const ITEMS = [
     buyLabel: "구매처 보기"
   },
   {
-    id: "07",
+    id: "06",
     cat: "패션·잡화",
     status: "live",
     title: "르메르 크루아상백 미디움 (소프트 그레인드 레더 블랙)",
@@ -105,12 +91,12 @@ const ITEMS = [
     buyLabel: "구매처 보기"
   },
   {
-    id: "08",
+    id: "07",
     cat: "리빙",
     status: "live",
     title: "데스커 1400폭 6단 멀티책상세트 + 시디즈 링고 의자 (DSDEA1402J)",
     reason: "초1 9개월 사용 후기 · 매립 조명·상판 콘센트·T자 배치까지 만족, 한샘·일룸 대비 70만원가량 저렴",
-    note: "책상·의자 942,400원 + 책장 240,560원 → 라이브 행사가 총 1,069,393원 (2026.3.8 주문, 3.19 설치)",
+    note: "책상·의자 942,400원 (2026.3.8 주문, 3.19 설치)",
     art: "desk",
     blogUrl: "https://m.blog.naver.com/ss48650/224520100268",
     blogLabel: "9개월 후기 보기",
@@ -118,7 +104,7 @@ const ITEMS = [
     buyLabel: "구매처 보기"
   },
   {
-    id: "09",
+    id: "08",
     cat: "홈카페",
     status: "live",
     title: "제니퍼룸 전자동 커피머신 (오트밀 JR-EM0212WHDP)",
@@ -131,7 +117,7 @@ const ITEMS = [
     buyLabel: "구매처 보기"
   },
   {
-    id: "10",
+    id: "09",
     cat: "홈케어",
     status: "live",
     title: "웰247 바디컷튠핏 V2",
