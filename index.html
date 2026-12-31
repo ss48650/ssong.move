@@ -14,7 +14,7 @@
   /*
     ssong.move × 송매력 24/7 — 홈카페·홈케어 스튜디오 쇼룸 톤
     웜 스튜디오 그레이 #F4F2EE · 딥 에스프레소 #1D1A18 · 번트 오렌지 #C85535 · 네이버 그린 #03A94D
-    모든 아이콘·일러스트는 이 파일 안의 인라인 SVG로만 그립니다. 외부 이미지 없음.
+    아이콘·일러스트는 이 파일 안의 인라인 SVG, 상품 썸네일은 저장소 images/의 로컬 사진을 씁니다.
   */
 
   :root {
@@ -302,6 +302,23 @@
     place-items: center;
     padding: 12px 10px 8px;
     flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  /* 실물 사진 썸네일: 박스를 꽉 채우고(cover), 로드 실패 시 아래 SVG로 폴백 */
+  .thumb.has-photo { padding: 0; }
+
+  .thumb .photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    padding: 0;
+    border-radius: inherit;
+    display: block;
+    z-index: 1;
   }
 
   .thumb .art {
@@ -315,13 +332,17 @@
     position: absolute;
     top: 6px;
     left: 6px;
-    background: var(--tag-bg);
-    color: var(--tag-ink);
+    z-index: 2;
+    background: rgba(29, 26, 24, 0.78);
+    color: #FFFFFF;
     font-size: 12px;
     font-weight: 700;
     padding: 2px 6px;
     border-radius: 5px;
     line-height: 1.25;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
   }
 
   .item-info { min-width: 0; flex: 1; }
@@ -841,11 +862,18 @@
         ? '<span class="live-badge">블로그 연동</span>'
         : '<span class="draft-badge">' + esc(item.badge || "예시 자리") + '</span>';
 
+      var artId = "#ill-" + esc(item.art || "tumbler");
+      var photoUrl = String(item.image || "").trim();
+      var photoHtml = photoUrl
+        ? '<img class="photo" src="' + esc(photoUrl) + '" alt="' + esc(item.title) + '" loading="lazy" decoding="async">'
+        : '';
+
       card.innerHTML =
         '<div class="item-top">' +
-          '<div class="thumb">' +
+          '<div class="thumb' + (photoHtml ? ' has-photo' : '') + '">' +
             '<span class="num-tag">' + esc(item.id) + '</span>' +
-            '<svg class="art" aria-hidden="true" focusable="false"><use href="#ill-' + esc(item.art || "tumbler") + '"></use></svg>' +
+            photoHtml +
+            '<svg class="art" aria-hidden="true" focusable="false"><use href="' + artId + '"></use></svg>' +
           '</div>' +
           '<div class="item-info">' +
             '<div class="item-meta">' +
@@ -868,6 +896,16 @@
         '</div>';
 
       card.querySelector(".fav-btn").addEventListener("click", function () { toggleFav(item.id); });
+
+      // 사진 로드 실패 시: 사진을 치우고 인라인 SVG 일러스트로 자연스럽게 폴백
+      card.querySelectorAll(".thumb .photo").forEach(function (img) {
+        img.addEventListener("error", function () {
+          var box = img.parentNode;
+          if (box) box.classList.remove("has-photo");
+          if (img.parentNode) img.parentNode.removeChild(img);
+        });
+      });
+
       wrap.appendChild(card);
     });
   }
